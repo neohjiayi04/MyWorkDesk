@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">MyWorkDesk</string>
+    <string name="app_logo_desc">App Logo</string>
+    <string name="login_account">Choose Account Type</string>
+    <string name="admin_account">Admin</string>
+    <string name="employee_account">Employee</string>
+    <string name="login">Login</string>
+    <string name="welcome_text">Welcome back! Please login to continue.</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="forget_password">Forget Password?</string>
+    <string name="edit">Edit Profile</string>
+    <string name="picture">Profile Picture</string>
+    <string name="employee_function">Activity</string>
+
+</resources>
+
+<!-- string name is the id, then xml put id will come out white-->
