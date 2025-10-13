@@ -1,139 +1,255 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#F7F9FC"
-    tools:context=".EmployeeActivity">
+    android:background="#F5F6FA"
+    tools:context=".EmployeeDashboardActivity">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingBottom="16dp">
+        android:layout_height="match_parent"
+        android:padding="16dp"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <!--User Profile -->
-        <androidx.cardview.widget.CardView
+        <LinearLayout
+            android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="6dp"
-            app:cardBackgroundColor="#3F51B5">
+            android:paddingBottom="90dp">
 
-            <RelativeLayout
+            <!-- 👋 Greeting -->
+            <TextView
+                android:text="Hi, Alina 👋"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:layout_marginBottom="16dp" />
+
+            <!-- 🌤 Leave Summary Card -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_card"
+                android:padding="20dp"
+                android:gravity="center"
+                android:layout_marginBottom="20dp">
+
+                <!-- Used -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:text="Used this year"
+                        android:textColor="#777"
+                        android:textSize="13sp"/>
+
+                    <TextView
+                        android:text="6"
+                        android:textSize="34sp"
+                        android:textStyle="bold"
+                        android:textColor="#E53935"/>
+
+                    <TextView
+                        android:text="+2 from last month"
+                        android:textSize="12sp"
+                        android:textColor="#999"/>
+                </LinearLayout>
+
+                <!-- Remaining -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:text="Remaining"
+                        android:textColor="#777"
+                        android:textSize="13sp"/>
+
+                    <TextView
+                        android:text="25"
+                        android:textSize="34sp"
+                        android:textStyle="bold"
+                        android:textColor="#4A148C"/>
+
+                    <TextView
+                        android:text="of 30 total"
+                        android:textSize="12sp"
+                        android:textColor="#999"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 🗓 Calendar + Notifications -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginBottom="20dp">
+
+                <!-- Calendar -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="12dp"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:text="Calendar"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#212121"
+                        android:layout_marginBottom="8dp"/>
+
+                    <CalendarView
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"/>
+                </LinearLayout>
+
+                <!-- Notifications -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_card"
+                    android:padding="12dp"
+                    android:layout_marginStart="8dp">
+
+                    <TextView
+                        android:text="Recent Updates"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#212121"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:text="✅ Leave approved for Oct 15"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:text="📢 Meeting on Oct 20"
+                        android:textSize="14sp"
+                        android:textColor="#555"
+                        android:layout_marginBottom="6dp"/>
+
+                    <TextView
+                        android:text="🎉 Company trip on Nov 2"
+                        android:textSize="14sp"
+                        android:textColor="#555"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 📄 Leave History -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
                 android:padding="16dp">
 
-                <!-- Edit button -->
-                <ImageView
-                    android:id="@+id/btnEditProfile"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:src="@android:drawable/ic_menu_edit"
-                    app:tint="@android:color/white"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginTop="4dp"
-                    android:contentDescription="@string/edit" />
+                <TextView
+                    android:text="Leave Requests"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:layout_marginBottom="12dp"/>
 
-                <!-- Profile Picture -->
-                <ImageView
-                    android:id="@+id/imgProfile"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:src="@android:drawable/sym_def_app_icon"
-                    android:background="@android:color/white"
-                    android:scaleType="centerInside"
-                    android:padding="6dp"
-                    android:layout_marginEnd="12dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp"
-                    android:contentDescription="@string/picture" />
-
-                <!--User Info -->
+                <!-- Example item -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_toEndOf="@id/imgProfile"
-                    android:layout_toStartOf="@id/btnEditProfile"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="10dp">
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
 
                     <TextView
-                        android:id="@+id/tvEmployeeName"
-                        android:layout_width="wrap_content"
+                        android:text="Day Off"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="John Doe"
-                        android:textColor="@android:color/white"
-                        android:textStyle="bold"
-                        android:textSize="18sp" />
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="#333"/>
 
                     <TextView
-                        android:id="@+id/tvEmployeeRole"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Software Engineer"
-                        android:textColor="#E0E0E0"
-                        android:textSize="14sp" />
+                        android:text="3 days"
+                        android:textSize="14sp"
+                        android:textColor="#333"
+                        android:layout_marginEnd="8dp"/>
 
                     <TextView
-                        android:id="@+id/tvEmployeeEmail"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="john.doe@company.com"
-                        android:textColor="#E0E0E0"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvEmployeePhone"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="+6012 345 6789"
-                        android:textColor="#E0E0E0"
-                        android:textSize="13sp" />
+                        android:text="Pending"
+                        android:textColor="#FFFFFF"
+                        android:background="#FFC107"
+                        android:padding="4dp"
+                        android:textSize="12sp"
+                        android:gravity="center"
+                        android:layout_marginEnd="4dp"/>
                 </LinearLayout>
-            </RelativeLayout>
-        </androidx.cardview.widget.CardView>
 
-        <!--Function-->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginBottom="8dp"
-            android:text="@string/employee_function"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#1A1A1A" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-        <!-- Activity -->
-        <GridLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:alignmentMode="alignMargins"
-            android:useDefaultMargins="true"
-            android:paddingHorizontal="8dp">
+                    <TextView
+                        android:text="Sick Leave"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="14sp"
+                        android:textColor="#333"/>
 
-            <!-- Manage Employees -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardEmployees"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_columnWeight="1"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="3dp"
-                android:clickable="true"
-                android:focusable="true">
+                    <TextView
+                        android:text="5 days"
+                        android:textSize="14sp"
+                        android:textColor="#333"
+                        android:layout_marginEnd="8dp"/>
+
+                    <TextView
+                        android:text="Approved"
+                        android:textColor="#FFFFFF"
+                        android:background="#4CAF50"
+                        android:padding="4dp"
+                        android:textSize="12sp"
+                        android:gravity="center"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:layout_gravity="bottom"
+        android:background="@android:color/white"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:menu="@menu/bottom_nav_menu"
+        app:labelVisibilityMode="labeled"
+        app:itemRippleColor="@color/teal_200"
+        app:itemActiveIndicatorStyle="@style/Widget.Material3.BottomNavigationView.ActiveIndicator"
+        android:elevation="12dp"/>
 
 
-            </com.google.android.material.card.MaterialCardView>
-        </GridLayout>
-    </LinearLayout>
-</ScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
